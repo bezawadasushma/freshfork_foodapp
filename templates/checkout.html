@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Checkout — FreshFork{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Checkout</h1>
+</section>
+
+<div class="checkout-layout">
+  <form method="post" class="checkout-form">
+    <label>Full Name
+      <input type="text" name="name" value="{{ form_data.get('name', '') }}" required>
+    </label>
+
+    <label>Phone Number
+      <input type="tel" name="phone" value="{{ form_data.get('phone', '') }}" required>
+    </label>
+
+    <label>Delivery Address
+      <textarea name="address" rows="3" required>{{ form_data.get('address', '') }}</textarea>
+    </label>
+
+    <fieldset class="payment-options">
+      <legend>Payment Method</legend>
+      <label class="radio-option">
+        <input type="radio" name="payment_method" value="Cash on Delivery" checked>
+        Cash on Delivery
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="payment_method" value="Card on Delivery">
+        Card on Delivery
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="payment_method" value="UPI / Online">
+        UPI / Online Payment
+      </label>
+    </fieldset>
+
+    <button type="submit" class="btn-primary full-width">Place Order — ${{ "%.2f"|format(total) }}</button>
+  </form>
+
+  <aside class="order-summary">
+    <h2>Order Summary</h2>
+    {% for item in items %}
+      <div class="summary-line">
+        <span>{{ item.quantity }} × {{ item.name }}</span>
+        <span>${{ "%.2f"|format(item.line_total) }}</span>
+      </div>
+    {% endfor %}
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span>${{ "%.2f"|format(subtotal) }}</span>
+    </div>
+    <div class="summary-row">
+      <span>Delivery fee</span>
+      <span>${{ "%.2f"|format(delivery_fee) }}</span>
+    </div>
+    <div class="summary-row total">
+      <span>Total</span>
+      <span>${{ "%.2f"|format(total) }}</span>
+    </div>
+  </aside>
+</div>
+{% endblock %}

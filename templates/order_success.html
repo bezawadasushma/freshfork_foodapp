@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — FreshFork{% endblock %}
+
+{% block content %}
+<section class="success-panel">
+  <div class="success-mark">✓</div>
+  <h1>Order Confirmed!</h1>
+  <p>Thanks, {{ order['customer_name'] }} — your order is being prepared.</p>
+  <p class="order-number">Order #{{ order['order_number'] }}</p>
+
+  <div class="order-recap">
+    {% for item in order_items %}
+      <div class="summary-line">
+        <span>{{ item['quantity'] }} × {{ item['item_name'] }}</span>
+        <span>${{ "%.2f"|format(item['price'] * item['quantity']) }}</span>
+      </div>
+    {% endfor %}
+    <div class="summary-row total">
+      <span>Total</span>
+      <span>${{ "%.2f"|format(order['total']) }}</span>
+    </div>
+  </div>
+
+  <div class="recap-details">
+    <p><strong>Deliver to:</strong> {{ order['address'] }}</p>
+    <p><strong>Phone:</strong> {{ order['phone'] }}</p>
+    <p><strong>Payment:</strong> {{ order['payment_method'] }}</p>
+    <p><strong>Status:</strong> {{ order['status'] }}</p>
+  </div>
+
+  <a href="{{ url_for('index') }}" class="btn-primary">Order Something Else</a>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}FreshFork — Order Food Online{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="hero-eyebrow">Hot, fresh, delivered</p>
+  <h1 class="hero-title">What are you craving today?</h1>
+  <form class="search-form" method="get" action="{{ url_for('index') }}">
+    <input type="hidden" name="category" value="{{ active_category }}">
+    <input type="text" name="q" placeholder="Search dishes, e.g. pizza, salad..." value="{{ search }}">
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<section class="category-bar">
+  {% for cat in categories %}
+    <a href="{{ url_for('index', category=cat, q=search) }}"
+       class="category-pill {% if cat == active_category %}active{% endif %}">
+      {{ cat }}
+    </a>
+  {% endfor %}
+</section>
+
+<section class="menu-grid">
+  {% for item in items %}
+    <article class="menu-card">
+      <div class="menu-card-media">
+        <span class="menu-card-category">{{ item['category'] }}</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>{{ item['name'] }}</h3>
+        <p class="menu-card-desc">{{ item['description'] }}</p>
+        <div class="menu-card-footer">
+          <span class="price-tag">${{ "%.2f"|format(item['price']) }}</span>
+          <button class="btn-add" data-item-id="{{ item['id'] }}">Add +</button>
+        </div>
+      </div>
+    </article>
+  {% else %}
+    <p class="empty-msg">No dishes found. Try a different search or category.</p>
+  {% endfor %}
+</section>
+{% endblock %}
